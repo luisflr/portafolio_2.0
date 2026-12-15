@@ -1,5 +1,5 @@
 import { getProjects } from "@/lib/data/projects";
-import { mapProjects } from "@/lib/serializers";
+import { compareProjects, mapProjects } from "@/lib/serializers";
 import { ProjectsArchive } from "@/components/sections/projects-archive";
 import { Spotlight } from "@/components/ui/spot-light";
 import { ScrollToTop } from "@/components/ui/scroll-to-top";
@@ -18,7 +18,7 @@ export default async function ProyectosPage() {
   }
 
   // El fetch, el mapeo y el orden viven aquí (servidor). El filtrado NO.
-  const projects = items.map(mapProjects).sort((a, b) => a.order - b.order);
+  const projects = items.map(mapProjects).sort(compareProjects);
 
   return (
     <>

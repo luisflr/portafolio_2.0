@@ -31,3 +31,14 @@ export function mapProjects(backendItem: any): ProjectItem {
     year: backendItem.year,
   };
 }
+
+// Ordena por año (más reciente primero) y, dentro del mismo año, por `order` descendente.
+// Los proyectos sin año válido van al final.
+export function compareProjects(a: ProjectItem, b: ProjectItem): number {
+  const yearA = parseInt(a.year ?? "", 10);
+  const yearB = parseInt(b.year ?? "", 10);
+  const safeA = Number.isNaN(yearA) ? -Infinity : yearA;
+  const safeB = Number.isNaN(yearB) ? -Infinity : yearB;
+  if (safeA !== safeB) return safeB > safeA ? 1 : -1;
+  return b.order - a.order;
+}

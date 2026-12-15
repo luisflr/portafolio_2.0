@@ -2,7 +2,7 @@ import { getProjects } from "@/lib/data/projects";
 import { FadeUp } from "@/components/ui/fade-up";
 import { ProjectHomeGrid } from "../ui/project-home-grid";
 import { ProjectItem } from "@/types/content";
-import { mapProjects } from "@/lib/serializers";
+import { compareProjects, mapProjects } from "@/lib/serializers";
 
 export async function Projects() {
   const items = await getProjects();
@@ -10,7 +10,7 @@ export async function Projects() {
 
   const projects: ProjectItem[] = items
     .map(mapProjects)
-    .sort((fi, si) => fi.order - si.order);
+    .sort(compareProjects);
   return (
     <section id="proyectos" className="mx-auto max-w-6xl border-b px-6 py-24">
       <FadeUp>
