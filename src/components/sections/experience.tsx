@@ -1,5 +1,5 @@
 import { getExperience } from "@/lib/data/experience";
-import { mapExperienceItem } from "@/lib/serializers";
+import { compareExperiences, mapExperienceItem } from "@/lib/serializers";
 import { formatDate } from "@/lib/utils";
 import { ExperienceItem } from "@/types/content";
 import { FadeUp } from "../ui/fade-up";
@@ -11,7 +11,7 @@ export async function Experience() {
   if (!items || items.length === 0) return null;
   const experiences: ExperienceItem[] = items
     .map(mapExperienceItem)
-    .sort((fi, si) => fi.order - si.order);
+    .sort(compareExperiences);
 
   return (
     <section
@@ -61,7 +61,7 @@ export async function Experience() {
                       className="flex gap-2 text-muted-foreground text-sm"
                     >
                       <span className="text-primary">·</span>
-                      <span>{a}</span>
+                      <span className="whitespace-pre-line">{a}</span>
                     </li>
                   ))}
                 </ul>
